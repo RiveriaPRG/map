@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengenalan KV Miri</title>
+    <!--My style-->
+    <link rel="stylesheet" href="Pengenalan.css">
+
+    <!--font-->
+    <link rel="preconnect" href="https://fonts.googleleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;0,500;0,600;1,400;1,600&family=Poppins:wght@100;300;400;700&display=swap" rel="stylesheet">
+
+    <!--feather icon-->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <!--navbar start-->
+    <nav class="navbar">
+        <a href="index.html" class="navbar-logo">Campus Helper <span>.UTS</span></a>
+        <div class="navbar-nav">
+            <a href="index.html">Home</a>
+            <a href="#About">Campus Map</a>
+            <a href="#Masuk Kv">Prosedur</a>
+            <a href="#Success">Success Story</a>
+        </div>
+    </nav>
+    <!-- navbar end -->
+
+    <!-- hero section -->
+    <section class="hero" id="Home">
+        <div class="content">
+            <h1>Welcome To  <span>Campus Helper Site</span></h1>
+            <p>University Of Technology Sarawak</p>
+            <a href="nota.html" class="cta">SpaceNet Site</a>
+        </div>
+    </section> 
+
+    <!-- about -->
+    <section class="about" id="About">
+        <h2> Campus<span>Map</span></h2>
+
+        <div id="map-container" class="map-container">
+            <img src="map2.jpeg" alt="Campus Map" class="map-image">
+
+            <!-- map pins -->
+            <button id="pin-dewan" class="map-pin" data-id="dewan" data-label="Dewan Abdul Taib Mahmud (Chancellor Hall)" style="top: 12%; left: 18%;">📍</button>
+            <button id="pin-surau" class="map-pin" data-id="surau" data-label="Surau Pusat Islam" style="top: 30%; left: 2%;">📍</button>
+            <button id="pin-design" class="map-pin" data-id="design" data-label="1" style="top: 30%; left: 30%;">📍</button>
+            <button id="pin-cafe" class="map-pin" data-id="cafe" data-label="UTS Street Cafe" style="top: 40%; left: 55%;">📍</button>
+            <button id="pin-build" class="map-pin" data-id="build" data-label="School of Built Environment" style="top: 45%; left: 50%;">📍</button>
+            <button id="pin-engineering" class="map-pin" data-id="engineering" data-label="2" style="top: 50%; left: 28%;">📍</button>
+            <button id="pin-business" class="map-pin" data-id="business" data-label="School of Business and Management" style="top: 55%; left: 50%;">📍</button>
+            <button id="pin-foundation" class="map-pin" data-id="foundation" data-label="School of Foundation Studies" style="top: 60%; left: 55%;">📍</button>
+            <button id="pin-workshop" class="map-pin" data-id="workshop" data-label="Workshop" style="top: 12%; left: 82%;">📍</button>
+            <button id="pin-hostel" class="map-pin" data-id="hostel" data-label="UTS Hostel" style="top: 45%; left: 78%;">📍</button>
+            <button id="pin-recreation" class="map-pin" data-id="recreation" data-label="Recreation Center" style="top: 55%; left: 80%;">📍</button>
+            <!-- Add more pins as needed -->
+        </div>
+
+        <div id="image-display" class="image-display">
+            <div id="location-label" class="location-label"></div>
+            <img id="displayed-image" src="" alt="Selected Image" class="displayed-image">
+        </div>
+
+        <script>
+            const pinImageMap = {
+                dewan: 'img/pic1.png',
+                surau: 'img/sc1.jpg',
+                design: 'img/sc2.jpg',
+                cafe: 'img/pic2.png',
+                build: 'img/pic3.png',
+                engineering: 'img/pic4.png',
+                business: 'img/pic5.png',
+                foundation: 'img/pic6.png',
+                workshop: 'img/pic7.png',
+                hostel: 'img/pic8.png',
+                recreation: 'img/pic9.png'
+            };
+
+            document.getElementById('map-container').addEventListener('click', function (event) {
+                const pin = event.target.closest('.map-pin');
+                if (!pin) return;
+
+                const id = pin.getAttribute('data-id');
+                const label = pin.getAttribute('data-label');
+                const src = pinImageMap[id] || '';
+
+                const display = document.getElementById('image-display');
+                const img = document.getElementById('displayed-image');
+                const labelEl = document.getElementById('location-label');
+
+                labelEl.textContent = label || '';
+                img.src = src;
+                display.style.display = 'block';
+            });
+        </script>
+    </section>
+    <section class="TVET" id="TVET">
+        <h2>Syarat<span>Kemasukkan</span></h2>
+        
+        <div class="Space">
+            <div class="Organisasi">
+               <h3>Syarat Kemasukkan Ke Kolej Vokasional</h3>
+               <p>Antara Syarat Yang perlu dipenuhi oleh pelajar seperti yang telah dibawah:
+                <br>->Calon adalah warganegara Malaysia <br>
+                -> Calon adalah pelajar di Sekolah Kerajaan atau Sekolah Bantuan Kerajaan yang dikelola oleh KPM <br>
+                ->Calon sihat tubuh badan <br>
+                ->Calon mesti mendaftar modul pengurusan murid <br>
+                ->Calon mestilah menduduki Pentaksiran Kemasukan Sekolah Khusus KPM (PKSK) <br>
+                ->Calon telah menduduki Pentaksiran Berasaskan Sekolah (PBS) Tahun Semasa yang merangkumi:<br>
+                  >Pentaksiran Sekolah (PS)<br>
+                  >Pentaksiran Aktiviti Jasmani, Sukan dan Kokurikulum (PAJSK)<br>
+                  >Pentaksiran Psikometrik (PPsi)<br>
+                  >Pentaksiran Tingkatan Tiga (PT3)<br>
+                ->Calon mestilah tiada sebarang kecacatan atau kecederaan atau sejarah penyakit atau penyakit-penyakit yang mengehadkan, membataskan dan menyukarkan pelaksanaan kerja praktikal dan amali<br>
+                ->Calon TIDAK RABUN WARNA atau BUTA WARNA <br>
+                ->Calon berminat dengan program yang dipohon <br>
+                </p>
+            </div>
+            <div class="Net-img">
+                <img src="mykv.jpg" alt="KV">
+            </div>
+        </div>
+        </section>
+        <section id="Masuk Kv" class="note">
+            <h2>Jom Masuk Ke <Span> Kolej Vokasional</Span></h2>
+            <p>If You Belive Yourself Nothing Is Impossible</p>
+            <div class="flex-container">
+                <div class="success">
+                    <img src="join.jpg" alt="IT" style="width: 28.9rem;">
+                </div>
+                <div class="success">
+                    <img src="SVM.jpg" alt="IT" style="width: 28.9rem;">
+                </div>
+                <div class="success">
+                    <img src="diploma.jpg" alt="IT" style="width: 28.9rem;">
+                </div>
+              </div>
+        </section>
+        <section id="" class="note">
+            <h2>Etika Pemakaian <Span>Di Kolej Vokasional</Span></h2>
+            <p>Your Dicipline Is Very Importent</p>
+            <div class="flex-container">
+                <div class="success">
+                    <img src="Etika.jpg" alt="IT" style="width: 90rem;">
+                </div>
+              </div>
+        </section>
+    <section class="about" id="about">
+        <h2>Kolej<span> Vokasional</span></h2>
+    
+        <div class="row">
+            <div class="about-img">
+                <img src="kv.png" alt="Tentang Kami">
+            </div>
+            <div class="content">
+                <h3>Apa itu Kolej Vokasional?</h3>
+                <p>Kolej Vokasional ialah institusi pendidikan yang menyediakan latihan dan pendidikan teknikal serta vokasional kepada pelajar.
+                    Institusi ini berperanan penting dalam melahirkan tenaga kerja yang mahir dan kompeten dalam pelbagai bidang industri.
+                    Pendidikan di kolej vokasional menekankan pembelajaran praktikal dan kemahiran tangan yang relevan dengan keperluan pasaran kerja semasa.
+                    Pelajar di kolej vokasional akan mengikuti program-program yang direka khas untuk memberi mereka pengetahuan teori dan pengalaman praktikal yang diperlukan untuk berjaya
+                    dalam kerjaya pilihan mereka. Program-program ini merangkumi pelbagai bidang seperti kejuruteraan, teknologi maklumat, perhotelan, seni kulinari, automotif, dan banyak lagi.
+                    Kolej Vokasional juga menyediakan peluang untuk pelajar mendapatkan sijil, diploma, dan dalam beberapa kes, ijazah dalam bidang teknikal dan vokasional. 
+                    Selain itu, mereka juga menawarkan program latihan industri yang memberi pelajar pengalaman kerja sebenar dan membantu mereka membina rangkaian profesional dalam industri yang mereka ceburi.
+                    Dengan menyertai Kolej Vokasional, pelajar bukan sahaja memperoleh kemahiran teknikal yang tinggi, tetapi juga mempersiapkan diri untuk menjadi 
+                    sebahagian daripada tenaga kerja yang berdaya saing dan inovatif. Kolej Vokasional adalah pilihan yang tepat bagi mereka yang berminat untuk memasuki dunia pekerjaan dengan kemahiran praktikal dan pengetahuan teknikal yang kuat.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="TVET" id="TVET">
+        <h2>Carta<span>Organisasi</span></h2>
+        
+        <div class="Space">
+            <div class="Organisasi">
+               <h3>Carta Organisasi Bidang Teknologi Maklumat</h3>
+               <p>Carta organisasi ini merupakan carta organisai untuk Jabatan Teknologi Maklumat dan Komunikasi
+                yang diketuai oleh Cikgu Azri Bin Said sebagai Ketua Jabatan dan dibantu oleh Cikgu Rafizah 
+                Binti Hassan sebagai Ketua Program. Dalam carta ini juga,ramai cikgu yang telah berjaya membantu
+                pelajar menamatkan pengajian pada peringkat diploma dan memperolehi kerjaya dalam bidang Teknologi
+                Maklumat sebagai Juruteknik Komputer, Juruteknik Rangkaian, Pembangun Sistem dan pelbagai jawatan yang 
+                memberikan sumbangan kepada negara. 
+               </p>
+            </div>
+            <div class="Net-img">
+                <img src="KSK_page-0001.jpg" alt="KV">
+            </div>
+        </div>
+        </section>
+        <section class="about" id="about">
+            <h2> Teknologi<span>Maklumat</span></h2>
+        
+            <div class="row">
+                <div class="about-img">
+                    <img src="IT.jpg" alt="Tentang Kami">
+                </div>
+                <div class="content">
+                    <h3>Tentang Teknologi Maklumat</h3>
+                    <p>
+                        Program Teknologi Maklumat ini menyediakan murid kepada asas perniagaan, penyelenggaraan,
+                        pengoperasian dan konfigurasi sistem komputer serta rangkaian dan penyimpanan data di samping 
+                        pengurusan pentadbiran dan integrasi sistem maklumat.<br>
+                        Program Teknologi Maklumat, ini telah melahirkan ramai pelajar yang 
+                        mahir dalam industri IT yang membuatkan ramai pelajar mudah untuk mendapatkan kerjaya
+                        . Selain itu, Teknologi Maklumat ini juga telah melahirkan pelajar yang berkualiti 
+                        dan dapat diharapkan oleh industri-industri besar di luar sana. Banyak pelajar IT kami 
+                        telah menyambung sekolah ke peringkat degree, ada juga yang berkerja untuk mencapai matlamat mereka.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </section>
+        <section id="Success" class="note">
+            <h2>👑Succes <Span>Story👑</Span></h2>
+            <p>If You Belive Yourself Nothing Is Impossible</p>
+            <div class="flex-container">
+                <div class="success">
+                    <img src="img/sc1.jpg" alt="IT" style="width: 28.9rem;">
+                </div>
+                <div class="success">
+                    <img src="img/sc2.jpg" alt="IT" style="width: 28.9rem;">
+                </div>
+                <div class="success">
+                    <img src="img/sc3.jpg" alt="IT" style="width: 28.9rem;">
+                </div>  
+                <div class="success">
+                    <img src="img/sc4.jpg" alt="IT" style="width: 28.9rem;">
+                </div>
+                <div class="success">
+                    <img src="img/sc5.jpg" alt="IT" style="width: 28.9rem;">
+                </div>
+                <div class="success">
+                    <img src="img/sc6.jpg" alt="IT" style="width: 28.9rem;">
+                </div>  
+                <div class="success">
+                    <img src="img/sc7.jpg" alt="IT" style="width: 28.9rem;">
+                </div>
+              </div>
+        <!-- footer start -->
+        <footer>
+            <div class="sosial">
+                <a href="https://m.facebook.com/groups/1045340260109650/?ref=share&mibextid=NSMWBT"><i data-feather="facebook"></i></a>
+                <a href="https://instagram.com/spacenet.website"><i data-feather="instagram"></i></a>
+                <a href="https://twitter.com/Spacenet.Game"><i data-feather="twitter"></i></a>
+            </div>
+        
+        <div class="link">
+            <a href="#Home">Home</a>
+            <a href="#About">About</a>
+            <a href="#Success">Succes Story</a>
+        </div>
+        
+        <div class="credit">
+        <p>WebDeveloper<a href="">Mark Ryan</a>. | &copy; 2025</p>
+        <p>GameDeveloper<a href="">Alexius</a>. | &copy; 2025</p>
+        <p>Designer<a href="">Mandy</a>. | &copy; 2025</p>
+        </div>
+        
+        </footer>
+        <!-- footer end -->
+</body>
+</html>

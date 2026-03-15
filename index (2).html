@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spacenet Game</title>
+    <!-- my style -->
+        <link rel="stylesheet" href="style.css">
+    
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;0,500;0,600;1,400;1,600&family=Poppins:wght@100;300;400;700&display=swap" rel="stylesheet">
+    <!-- feather icon -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+</head>
+<body>
+  
+<!-- navbar start -->
+<nav class="navbar">
+    <a href="#" class="navbar-logo">Campus Helper<span>UTS</span>.</a>
+</nav>
+
+<!-- navbar end -->
+
+<!-- hero section -->
+<section class="hero" id="home">
+    <main class="content">
+        <h1>Welcome To <span>Campus</span>Helper</h1>
+        <p>University Of Technology Sarawak</p>
+    </main>
+</section>
+<!-- hero section end -->
+<!-- Pengenalan -->
+<section class="about" id="campus-map">
+    <h2>Campus<span>Map</span></h2>
+
+    <div id="map-container" class="map-container">
+        <img src="map2.jpeg" alt="Campus Map" class="map-image" style="display: block;">
+
+        <!-- map pins -->
+        <button id="pin-dewan" class="map-pin" data-id="dewan" data-label="Dewan Abdul Taib Mahmud (Chancellor Hall)" style="top: 12%; left: 18%;">📍</button>
+        <button id="pin-surau" class="map-pin" data-id="surau" data-label="Surau Pusat Islam" style="top: 30%; left: 2%;">📍</button>
+        <button id="pin-design" class="map-pin" data-id="design" data-label="1" style="top: 30%; left: 30%;">📍</button>
+        <button id="pin-cafe" class="map-pin" data-id="cafe" data-label="UTS Street Cafe" style="top: 60%; left: 47%;">📍</button>
+        <button id="pin-build" class="map-pin" data-id="build" data-label="School of Built Environment" style="top: 60%; left: 30%;">📍</button>
+        <button id="pin-engineering" class="map-pin" data-id="engineering" data-label="2" style="top: 40%; left: 29%;">📍</button>
+        <button id="pin-business" class="map-pin" data-id="business" data-label="School of Business and Management" style="top: 55%; left: 40%;">📍</button>
+        <button id="pin-foundation" class="map-pin" data-id="foundation" data-label="School of Foundation Studies" style="top: 35%; left: 59%;">📍</button>
+        <button id="pin-workshop" class="map-pin" data-id="workshop" data-label="Workshop" style="top: 18%; left: 65%;">📍</button>
+        <button id="pin-hostel" class="map-pin" data-id="hostel" data-label="UTS Hostel" style="top: 45%; left: 90%;">📍</button>
+        <button id="pin-recreation" class="map-pin" data-id="recreation" data-label="Recreation Center" style="top: 56%; left: 92%;">📍</button>
+        <button id="pin-Food" class="map-pin" data-id="Food" data-label="Food Technology" style="top: 35%; left: 40%;">📍</button>
+        <button id="pin-Civil" class="map-pin" data-id="Civil" data-label="Civil engineering" style="top: 25%; left: 40%;">📍</button>
+         <button id="pin-Dean Office" class="map-pin" data-id="Dean" data-label="Dean Office" style="top: 45%; left: 40%;">📍</button>
+          <button id="pin-libary" class="map-pin" data-id="Libary" data-label="Libary" style="top: 45%; left: 48%;">📍</button>
+        <!-- Add more pins as needed -->
+    </div>
+
+    <div id="image-display" class="image-display">
+        <div id="location-label" class="location-label"></div>
+        <img id="displayed-image" src="" alt="Selected Image" class="displayed-image">
+    </div>
+
+    <script>
+        const pinImageMap = {
+            dewan: '0',
+            surau: 'img/sc1.jpg',
+            design: 'img/sc2.jpg',
+            cafe: 'cafe.jpg',
+            build: 'img/pic3.png',
+            engineering: 'blok 2.jpeg',
+            business: 'i.png',
+            foundation: 'img/pic6.png',
+            workshop: 'img/pic7.png',
+            hostel: 'img/pic8.png',
+            recreation: 'img/pic9.png',
+            Food: '',
+            Civil:'',
+            Dean:'',
+            Libary:'',
+
+        };
+
+        document.getElementById('map-container').addEventListener('click', function (event) {
+            const pin = event.target.closest('.map-pin');
+            if (!pin) return;
+
+            const id = pin.getAttribute('data-id');
+            const label = pin.getAttribute('data-label');
+            const src = pinImageMap[id] || '';
+
+            const display = document.getElementById('image-display');
+            const img = document.getElementById('displayed-image');
+            const labelEl = document.getElementById('location-label');
+
+            labelEl.textContent = label || '';
+            img.src = src;
+            display.style.display = 'block';
+        });
+    </script>
+</section>
+
+<!-- note section end -->
+<!-- note section 2 start -->
+<div>
+    <section id="note" class="note">
+        <h2>Map<span>Room</span></h2>
+        <p>Disini kami ada menyediakan beberapa nota untuk pelajar</p>
+        <div class="flex-container">
+            <div class="success">
+                <img src="img/pic5png.png" alt="IT" style="width: 28.9rem; height: 13.6rem;">
+                <h3>Takrif 4.9</h3>
+                <h3>Graf Mudah</h3>
+                <p>•	Graf mudah (simple graph) adalah graf <br>yang tidak mempunyai gelung (loop)<br>
+                     atau sisi selari (parallel egde)<br> bagi semua e  E. </p>
+            </div>
+            <div class="success">
+                <img src="img/pic6.png" alt="IT" style="width: 27.9rem; height: 13.6rem;">
+                <h3>Takrif 4.9</h3>
+                <h3>Graf Tidak Mudah</h3>
+                <p>•	Graf tidak mudah (unsimple graph) adalah <br>graf yang mempunyai gelung <br>
+                    (loop) atau sisi selari (parallel egde).</p>
+            </div>
+            <div class="success">
+                <img src="img/pic7.png" alt="IT" style="width: 26.9rem;height: 13.6rem;">
+                <h3>Takrif 4.10</h3>
+                <h3>Graf Berarah</h3>
+                <p>•	Graf berarah (directed graph) adalah graf yang
+                    setiap sisnya diberi orientasi berarah.</p>
+            </div>  
+            <div class="success">
+                <img src="img/pic8.png" alt="IT" style="width: 28.9rem;height: 13.6rem;">
+                <h3>Takrif 4.10</h3>
+                <h3>Graf Tak Berarah</h3>
+                <p>Graf tak berarah (undirected graph) adalah graf yang setiap sisinya tidak diberi orientasi berarah.</p>
+            </div>
+            <div class="success">
+                <img src="img/pic9.png" alt="IT" style="width: 25.9rem;">
+                <h3>Takrif 4.11</h3>
+                <h3>Graf Sempurna</h3>
+                <p>•	Suatu graf G(V, E) dengan n bucu dikatakan graf sempurna (complete graph) sekiranya setiap bucu yang ada dihubungkan<br>
+                     kepada bucu lain dengan hanya satu sisi.  Graf sempurna ditanda dengan Kn.</p>
+            </div>
+            <div class="success">
+                <img src="img/pic10.png" alt="IT" style="width: 29.9rem; height: 12.5rem;">
+                <h3>Takrif 4.11</h3>
+                <h3>Graf Birpartit</h3>
+                <p>•	Graf bipartit (bipartite graph) dengan (m, n) bucu, ditanda sebagai Km, n, ialah suatu graf mudah dengan bucu-bucu v1, v2, … vm, dan w1, w2, … wn memenuhi syarat-syarat berikut :<br>
+                    <br>(a)	terdapat sisi yang menyambungkan setiap bucu vi ke bucu wj,
+                    <br>(b)	tiada sisi yang menyambungkan setiap bucu vi ke bucu vk, dan
+                    <br>(c)	tiada sisi yang menyambungkan setiap bucu wi ke bucu vl,
+                    dengan untuk semua i, k = 1, 2, … m 
+                    untuk semua j, l = 1, 2, …, n
+                    </p>
+            </div>
+          </div>
+    </section>
+       <!-- about -->
+      
+<div class="link">
+    <a href="#home">Home</a>
+    <a href="#note">Note</a>
+    <a href="#more">More</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<div class="credit">
+<p>WebDeveloper<a href="">Mark Ryan</a>. | &copy; 2026</p>
+<p>CEO<a href="">Faiz</a>. | &copy; 2026</p>
+<p>Designer<a href="">Asrol</a>. | &copy; 2026</p>
+</div>
+
+</footer>
+<!-- footer end -->
+<!-- feather icon -->
+    <script>
+        feather.replace();
+      </script>
+
+<!-- my javascript -->
+<script type="text/javascript" src="javascript.js"></script>
+</body>
+</html>
